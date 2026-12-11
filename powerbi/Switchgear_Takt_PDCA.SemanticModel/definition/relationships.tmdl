@@ -1,0 +1,36 @@
+relationship 55ef24e2-1247-595a-9ed7-d4e34575dd3e
+	fromColumn: fact_station_cycle.date_key
+	toColumn: dim_date.date_key
+
+relationship 435201d8-a2d7-57cb-9256-fe3f43440d18
+	fromColumn: fact_shift_oee.date_key
+	toColumn: dim_date.date_key
+
+relationship 35fc8fa5-62ed-5cdd-8ba1-48660cfdc796
+	fromColumn: fact_loss_events.date_key
+	toColumn: dim_date.date_key
+
+relationship 7b33d5cd-9f9e-5a31-b957-257ff3109f78
+	fromColumn: fact_station_cycle.station_id
+	toColumn: dim_station.station_id
+
+relationship 29e59058-9d4b-5332-b9a8-346a7e5bb668
+	fromColumn: fact_loss_events.station_id
+	toColumn: dim_station.station_id
+
+relationship 07e9478b-ba7d-5297-b2fc-05b1e23fa5a8
+	fromColumn: fact_station_cycle.shift_id
+	toColumn: dim_shift.shift_id
+
+relationship aa9bdb79-c5e7-5d09-8b60-b23d658d9f7a
+	fromColumn: fact_shift_oee.shift_id
+	toColumn: dim_shift.shift_id
+
+relationship 35230dab-d460-56df-97f2-f082ee0a6f57
+	fromColumn: fact_loss_events.shift_id
+	toColumn: dim_shift.shift_id
+
+relationship e59f90e7-68c1-5ee6-beb4-77ca983123ec
+	fromColumn: fact_loss_events.reason_id
+	toColumn: dim_loss_reason.reason_id
+

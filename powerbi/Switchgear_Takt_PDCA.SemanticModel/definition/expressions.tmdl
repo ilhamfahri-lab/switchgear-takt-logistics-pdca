@@ -1,0 +1,3 @@
+expression DataFolderPath = "E:\PROJECT ILHAM FAHRI\switchgear-takt-logistics-pdca\data\raw" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 33734f2b-d398-5c65-9dca-e349358bd869
+

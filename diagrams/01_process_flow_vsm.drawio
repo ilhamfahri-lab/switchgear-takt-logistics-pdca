@@ -49,7 +49,7 @@
 
         <!-- Swimlane 2: 5-Station Assembly Line -->
         <mxCell id="lane_line" value="SERIAL LV SWITCHGEAR PANEL ASSEMBLY LINE (5 STATIONS — TAKT TIME = 30.00 MIN/PANEL)" style="swimlane;startSize=28;rounded=1;fillColor=#F8FAFC;strokeColor=#1E3A8A;fontColor=#1E3A8A;fontFamily=Segoe UI;fontSize=12;fontStyle=1;horizontal=1;" vertex="1" parent="1">
-          <mxGeometry x="30" y="286" width="1220" height="236" as="geometry" />
+          <mxGeometry x="30" y="308" width="1220" height="226" as="geometry" />
         </mxCell>
 
         <mxCell id="st01" value="&lt;b&gt;ST-01: Enclosure &amp;amp; Busbar Prep&lt;/b&gt;&lt;br/&gt;&lt;font color='#475569'&gt;Mechanical · 2 Operators&lt;/font&gt;&lt;hr/&gt;Pre-PDCA: &lt;b&gt;24.88 min&lt;/b&gt;&lt;br/&gt;(VA 21.87 | Log 2.05 | Rew 0.97)&lt;br/&gt;Post-PDCA: &lt;font color='#059669'&gt;&lt;b&gt;23.48 min&lt;/b&gt;&lt;/font&gt;&lt;br/&gt;&lt;i&gt;Takt Gap: -6.52 min (OK)&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1E3A8A;fontColor=#0F172A;fontFamily=Segoe UI;fontSize=11;verticalAlign=top;spacingTop=8;" vertex="1" parent="lane_line">
@@ -87,30 +87,30 @@
         </mxCell>
 
         <!-- Cross-lane Intralogistics feed arrows -->
-        <mxCell id="e_feed_st01" value="Enclosures" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#D97706;strokeWidth=1.5;dashed=1;fontSize=10;fontColor=#92400E;" edge="1" parent="1" source="wh_main" target="st01">
-          <mxGeometry relative="1" as="geometry" />
+        <mxCell id="e_feed_st01" value="Enclosures" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;strokeColor=#D97706;strokeWidth=1.5;dashed=1;fontSize=10;fontColor=#92400E;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="wh_main" target="st01">
+          <mxGeometry y="-16" relative="1" as="geometry"><mxPoint as="offset" /></mxGeometry>
         </mxCell>
-        <mxCell id="e_feed_st02" value="Kanban Bins" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#059669;strokeWidth=1.5;dashed=1;fontSize=10;fontColor=#065F46;" edge="1" parent="1" source="log_kanban" target="st02">
-          <mxGeometry relative="1" as="geometry" />
+        <mxCell id="e_feed_st02" value="Kanban Bins" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;strokeColor=#059669;strokeWidth=1.5;dashed=1;fontSize=10;fontColor=#065F46;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="log_kanban" target="st02">
+          <mxGeometry y="-16" relative="1" as="geometry"><mxPoint as="offset" /></mxGeometry>
         </mxCell>
-        <mxCell id="e_feed_st03" value="Pre-Kitted Cart" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#059669;strokeWidth=2;dashed=1;fontSize=10;fontColor=#065F46;fontStyle=1;" edge="1" parent="1" source="log_kitting" target="st03">
-          <mxGeometry relative="1" as="geometry" />
+        <mxCell id="e_feed_st03" value="Pre-Kitted Cart" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;strokeColor=#059669;strokeWidth=2;dashed=1;fontSize=10;fontColor=#065F46;fontStyle=1;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="log_kitting" target="st03">
+          <mxGeometry y="-16" relative="1" as="geometry"><mxPoint as="offset" /></mxGeometry>
         </mxCell>
-        <mxCell id="e_feed_st05" value="Pallets &amp; Labels" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#059669;strokeWidth=1.5;dashed=1;fontSize=10;fontColor=#065F46;" edge="1" parent="1" source="log_pack" target="st05">
-          <mxGeometry relative="1" as="geometry" />
+        <mxCell id="e_feed_st05" value="Pallets &amp; Labels" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;strokeColor=#059669;strokeWidth=1.5;dashed=1;fontSize=10;fontColor=#065F46;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="log_pack" target="st05">
+          <mxGeometry y="-16" relative="1" as="geometry"><mxPoint as="offset" /></mxGeometry>
         </mxCell>
 
         <!-- Bottom PDCA Impact Summary Cards -->
         <mxCell id="pdca1" value="&lt;b&gt;PDCA #1 — Line Balancing (ST-03 → ST-02)&lt;/b&gt;&lt;br/&gt;Reassigned DIN-rail &amp;amp; terminal-block sub-assembly tasks from bottleneck wiring station to underutilized mounting station.&lt;br/&gt;&lt;font color='#059669'&gt;&lt;b&gt;Result: LBE 71.45% → 88.67% (+17.22 pp)&lt;/b&gt;&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F0FDF4;strokeColor=#059669;fontColor=#0F172A;fontFamily=Segoe UI;fontSize=11;align=left;spacingLeft=12;spacingRight=10;" vertex="1" parent="1">
-          <mxGeometry x="30" y="542" width="388" height="145" as="geometry" />
+          <mxGeometry x="30" y="552" width="388" height="140" as="geometry" />
         </mxCell>
 
         <mxCell id="pdca2" value="&lt;b&gt;PDCA #2 — Intralogistics Pre-Kitting &amp;amp; Kanban&lt;/b&gt;&lt;br/&gt;Replaced ad-hoc warehouse picking with pre-kitted wiring carts, timed milk-run replenishment, and 2-bin Kanban bins.&lt;br/&gt;&lt;font color='#059669'&gt;&lt;b&gt;Result: Downtime 91.32 → 37.00 min/shift (-59.5%)&lt;/b&gt;&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F0FDF4;strokeColor=#059669;fontColor=#0F172A;fontFamily=Segoe UI;fontSize=11;align=left;spacingLeft=12;spacingRight=10;" vertex="1" parent="1">
-          <mxGeometry x="446" y="542" width="388" height="145" as="geometry" />
+          <mxGeometry x="446" y="552" width="388" height="140" as="geometry" />
         </mxCell>
 
         <mxCell id="pdca3" value="&lt;b&gt;PDCA #3 — Poka-Yoke Wiring &amp;amp; Quick FAT Setup&lt;/b&gt;&lt;br/&gt;Introduced color-coded wiring checklists, terminal jigs, and pre-shift FAT calibration to cut rework loops.&lt;br/&gt;&lt;font color='#059669'&gt;&lt;b&gt;Result: OEE 58.40% → 76.80% (+18.40 pp) | Takt Adherence 100%&lt;/b&gt;&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F0FDF4;strokeColor=#059669;fontColor=#0F172A;fontFamily=Segoe UI;fontSize=11;align=left;spacingLeft=12;spacingRight=10;" vertex="1" parent="1">
-          <mxGeometry x="862" y="542" width="388" height="145" as="geometry" />
+          <mxGeometry x="862" y="552" width="388" height="140" as="geometry" />
         </mxCell>
       </root>
     </mxGraphModel>

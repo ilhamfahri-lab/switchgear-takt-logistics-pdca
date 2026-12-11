@@ -1,0 +1,56 @@
+table fact_loss_events
+	lineageTag: 0feff05c-ea9b-5b51-8325-6266b840ba47
+
+	column event_id
+		dataType: string
+		lineageTag: d8663cb8-f6a3-5465-90eb-1616139910cb
+		summarizeBy: none
+		sourceColumn: event_id
+
+	column date_key
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: dcf5d942-189c-54d1-ade7-219ce65ee306
+		summarizeBy: none
+		sourceColumn: date_key
+
+	column shift_id
+		dataType: string
+		lineageTag: 207ad28f-a4ef-51df-a56d-dc1e2e92c28d
+		summarizeBy: none
+		sourceColumn: shift_id
+
+	column station_id
+		dataType: string
+		lineageTag: 3b5fe9f9-629c-569f-a6f0-56a47e7fbfd9
+		summarizeBy: none
+		sourceColumn: station_id
+
+	column reason_id
+		dataType: string
+		lineageTag: 693d0f86-26e4-59e3-9d88-0f9f3d59aed0
+		summarizeBy: none
+		sourceColumn: reason_id
+
+	column duration_min
+		dataType: double
+		lineageTag: e4037293-7f21-5c2c-87f6-da57d766d82b
+		summarizeBy: sum
+		sourceColumn: duration_min
+
+	column affected_panels
+		dataType: int64
+		lineageTag: 256e399a-37fe-53dc-8483-ad3eb323f3a4
+		summarizeBy: sum
+		sourceColumn: affected_panels
+
+	partition fact_loss_events = m
+		mode: import
+		source =
+				let
+					Source = Csv.Document(File.Contents(DataFolderPath & "\fact_loss_events.csv"), [Delimiter=",", Columns=7, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+					PromotedHeaders = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+					ChangedType = Table.TransformColumnTypes(PromotedHeaders, {{"event_id", type text}, {"date_key", type date}, {"shift_id", type text}, {"station_id", type text}, {"reason_id", type text}, {"duration_min", type number}, {"affected_panels", Int64.Type}}, "en-US")
+				in
+					ChangedType
+

@@ -1,0 +1,171 @@
+table _Measures
+	lineageTag: 7209b589-8d8d-51c2-9c00-ff0b60dd2df8
+
+	measure 'Takt Time (min)' = AVERAGE(dim_station[takt_time_min])
+		formatString: 0.00
+		lineageTag: 749da8a2-c0d8-5e6f-9819-7bea1d123386
+
+	measure 'Avg VA Work (min)' = AVERAGE(fact_station_cycle[va_work_min_per_panel])
+		formatString: 0.00
+		lineageTag: 2bce093a-dcd2-59e8-b212-500815e14158
+
+	measure 'Avg Logistics Wait (min)' = AVERAGE(fact_station_cycle[logistics_wait_min_per_panel])
+		formatString: 0.00
+		lineageTag: ff1ed49e-8be1-535b-a703-eb0024f73d81
+
+	measure 'Avg Rework & Stop (min)' = AVERAGE(fact_station_cycle[rework_downtime_min_per_panel])
+		formatString: 0.00
+		lineageTag: 99b08be9-c92a-529d-b4ad-8b8edc16f153
+
+	measure 'Avg Total Cycle Time (min)' = AVERAGE(fact_station_cycle[total_cycle_time_min])
+		formatString: 0.00
+		lineageTag: bf0951be-662c-5252-b1b6-beea68b9b7e0
+
+	measure 'Avg Takt Gap (min)' = [Avg Total Cycle Time (min)] - [Takt Time (min)]
+		formatString: +0.00;-0.00;0.00
+		lineageTag: a12a7723-0d2a-5700-b31c-eff4a28fcab1
+
+	measure 'Bottleneck Cycle Time (min)' =
+			MAXX(
+				VALUES(dim_station[station_id]),
+				[Avg Total Cycle Time (min)]
+			)
+		formatString: 0.00
+		lineageTag: 18894a70-cecc-57b7-9a8a-bf04f99c4f20
+
+	measure 'Line Balancing Efficiency %' =
+			VAR StationCount = COUNTROWS(VALUES(dim_station[station_id]))
+			VAR SumStationCT = SUMX(VALUES(dim_station[station_id]), [Avg Total Cycle Time (min)])
+			VAR BottleneckCT = [Bottleneck Cycle Time (min)]
+			RETURN
+				DIVIDE(SumStationCT, StationCount * BottleneckCT)
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 8db9fb59-128b-5067-9916-7114a67f6f0c
+
+	measure 'Total Shifts' = COUNTROWS(fact_shift_oee)
+		formatString: #,0
+		lineageTag: e652be61-1c0a-526e-9309-b5689095e997
+
+	measure 'Shift Takt Adherence %' =
+			VAR AdherentShifts = COUNTROWS(FILTER(fact_shift_oee, fact_shift_oee[bottleneck_cycle_time_min] <= 30.0))
+			RETURN
+				DIVIDE(AdherentShifts, [Total Shifts])
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 0d108af3-7864-5445-a800-88a380eba192
+
+	measure 'Avg Output per Shift' = AVERAGE(fact_shift_oee[total_units])
+		formatString: 0.00
+		lineageTag: c57dfd7d-ccd0-5686-a2f4-c97c25671e6a
+
+	measure 'Target Attainment %' = DIVIDE(SUM(fact_shift_oee[total_units]), SUM(fact_shift_oee[target_units]))
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 1f291dbf-bc86-5dfa-94d7-20bad098b531
+
+	measure 'Total Planned Time (min)' = SUM(fact_shift_oee[planned_time_min])
+		formatString: #,0.00
+		lineageTag: cdd40388-2435-5b51-bc61-6db1a88367b4
+
+	measure 'Total Downtime (min)' = SUM(fact_shift_oee[downtime_min])
+		formatString: #,0.00
+		lineageTag: c88be6be-6d64-5e8f-b5b5-eba385a4087e
+
+	measure 'Avg Downtime per Shift (min)' = AVERAGE(fact_shift_oee[downtime_min])
+		formatString: 0.00
+		lineageTag: 8966e309-406d-58ab-b21c-bcd06f6b86d1
+
+	measure 'Total Run Time (min)' = SUM(fact_shift_oee[run_time_min])
+		formatString: #,0.00
+		lineageTag: bac4b864-de2f-5b82-a59b-b5a10c3a4282
+
+	measure 'Availability %' = DIVIDE([Total Run Time (min)], [Total Planned Time (min)])
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: d7498c90-36f1-5102-8000-826aa9078471
+
+	measure 'Performance %' =
+			DIVIDE(
+				SUMX(fact_shift_oee, fact_shift_oee[ideal_cycle_time_min] * fact_shift_oee[total_units]),
+				[Total Run Time (min)]
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 93161ee5-c010-508e-a40a-9fb97748afb6
+
+	measure 'Quality %' = DIVIDE(SUM(fact_shift_oee[good_units]), SUM(fact_shift_oee[total_units]))
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 321a1be8-6061-56ea-ad5a-91e9eb15d731
+
+	measure 'OEE %' = [Availability %] * [Performance %] * [Quality %]
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 6afcdd5e-2325-5c53-81ce-80de3a8e7e74
+
+	measure 'Total Loss Duration (min)' = SUM(fact_loss_events[duration_min])
+		formatString: #,0.0
+		lineageTag: ec77acd1-b71f-5898-bcd0-b2c24eb76114
+
+	measure 'Loss Share %' =
+			DIVIDE(
+				[Total Loss Duration (min)],
+				CALCULATE([Total Loss Duration (min)], ALLSELECTED(dim_loss_reason))
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 85503e9e-f211-5ffa-9727-30485df3a18f
+
+	measure 'Pareto Cumulative %' =
+			VAR CurrentLoss = [Total Loss Duration (min)]
+			VAR TotalLossAll = CALCULATE([Total Loss Duration (min)], ALLSELECTED(dim_loss_reason))
+			VAR CumulativeLoss =
+				SUMX(
+					FILTER(ALLSELECTED(dim_loss_reason), [Total Loss Duration (min)] >= CurrentLoss),
+					[Total Loss Duration (min)]
+				)
+			RETURN
+				IF(NOT ISBLANK(CurrentLoss), DIVIDE(CumulativeLoss, TotalLossAll))
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 41eb263d-8490-55e3-ba3e-6a35dbb7b144
+
+	measure 'Intralogistics Loss Share %' =
+			DIVIDE(
+				CALCULATE([Total Loss Duration (min)], dim_loss_reason[loss_category] = "Intralogistics"),
+				CALCULATE([Total Loss Duration (min)], ALLSELECTED(dim_loss_reason))
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 63d3054b-c358-54a1-b6fa-4432b7eacfb1
+
+	measure 'OEE Pre-PDCA %' = CALCULATE([OEE %], dim_date[pdca_phase] = "Pre-PDCA")
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 591e5884-78ea-52e2-aaac-dc05672ac353
+
+	measure 'OEE Post-PDCA %' = CALCULATE([OEE %], dim_date[pdca_phase] = "Post-PDCA")
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 87597ff3-0fa3-506e-b31a-74db3abcbe35
+
+	measure 'OEE Gain (pp)' = ([OEE Post-PDCA %] - [OEE Pre-PDCA %]) * 100
+		formatString: +0.00;-0.00;0.00
+		lineageTag: 2616288b-b954-5288-87ab-e4cc2d348bda
+
+	measure 'Downtime Pre-PDCA (min)' = CALCULATE([Total Loss Duration (min)], dim_date[pdca_phase] = "Pre-PDCA")
+		formatString: #,0.0
+		lineageTag: d4ee0f5d-8279-5c02-9157-373134fe0c54
+
+	measure 'Downtime Post-PDCA (min)' = CALCULATE([Total Loss Duration (min)], dim_date[pdca_phase] = "Post-PDCA")
+		formatString: #,0.0
+		lineageTag: 70cb8489-d500-5591-bf70-a4e6e2aec67d
+
+	measure 'Downtime Reduction %' = DIVIDE([Downtime Post-PDCA (min)] - [Downtime Pre-PDCA (min)], [Downtime Pre-PDCA (min)])
+		formatString: +0.0%;-0.0%;0.0%
+		lineageTag: 60cb0be9-85f8-58ed-bd22-d5cec72c78f2
+
+	column Placeholder
+		dataType: string
+		isHidden
+		lineageTag: a1dc209c-d968-592b-b474-c543f365b1e5
+		summarizeBy: none
+		sourceColumn: Placeholder
+
+	partition _Measures = m
+		mode: import
+		source =
+				let
+					Source = #table(type table [Placeholder = text], {})
+				in
+					Source
+

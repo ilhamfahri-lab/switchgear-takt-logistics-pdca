@@ -1,0 +1,62 @@
+table dim_station
+	lineageTag: c2f751a3-1a1f-5194-9717-6364619b459d
+
+	column station_id
+		dataType: string
+		lineageTag: 60fd39f6-a198-51f8-84ec-b723c6d6d8b9
+		summarizeBy: none
+		sourceColumn: station_id
+		sortByColumn: station_order
+
+	column station_name
+		dataType: string
+		lineageTag: b126c2a9-b922-59ad-8540-d631ef3047ef
+		summarizeBy: none
+		sourceColumn: station_name
+		sortByColumn: station_order
+
+	column station_order
+		dataType: int64
+		formatString: 0
+		lineageTag: e80f4c7a-e1db-5301-909a-565ed77b477c
+		summarizeBy: none
+		sourceColumn: station_order
+
+	column process_area
+		dataType: string
+		lineageTag: 5eb5b036-831a-5ec0-8865-41f6cce9fdb5
+		summarizeBy: none
+		sourceColumn: process_area
+
+	column takt_time_min
+		dataType: double
+		formatString: 0.00
+		lineageTag: 277805df-2a0d-59f7-9d2c-89ade826a5cb
+		summarizeBy: none
+		sourceColumn: takt_time_min
+
+	column operators_assigned
+		dataType: int64
+		formatString: 0
+		lineageTag: 91335bfd-fc9f-5b00-a7e7-21d1c35531ce
+		summarizeBy: none
+		sourceColumn: operators_assigned
+
+	column station_label
+		dataType: string
+		lineageTag: 7a891e22-ec99-5df2-b3fe-1f00d997ef08
+		summarizeBy: none
+		sourceColumn: station_label
+		sortByColumn: station_order
+
+	partition dim_station = m
+		mode: import
+		source =
+				let
+					Source = Csv.Document(File.Contents(DataFolderPath & "\dim_station.csv"), [Delimiter=",", Columns=6, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+					PromotedHeaders = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+					ChangedType = Table.TransformColumnTypes(PromotedHeaders, {{"station_id", type text}, {"station_name", type text}, {"station_order", Int64.Type}, {"process_area", type text}, {"takt_time_min", type number}, {"operators_assigned", Int64.Type}}, "en-US"),
+					AddedLabel = Table.AddColumn(ChangedType, "station_label", each [station_id] & " - " & [station_name], type text)
+				in
+					AddedLabel
+

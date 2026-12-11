@@ -1,0 +1,43 @@
+table dim_loss_reason
+	lineageTag: f0787bed-67af-5225-a2eb-696dca2b58c7
+
+	column reason_id
+		dataType: string
+		lineageTag: ed048469-86eb-5472-8949-35bbc9d2ef45
+		summarizeBy: none
+		sourceColumn: reason_id
+
+	column reason_name
+		dataType: string
+		lineageTag: 0153f7c2-9611-5fa5-a75c-b6d494e31f83
+		summarizeBy: none
+		sourceColumn: reason_name
+
+	column loss_category
+		dataType: string
+		lineageTag: 413d24b9-0ece-562c-a736-d3fc4af7c2a4
+		summarizeBy: none
+		sourceColumn: loss_category
+
+	column primary_station_id
+		dataType: string
+		lineageTag: cce370bc-0734-5b99-a473-422c423f03be
+		summarizeBy: none
+		sourceColumn: primary_station_id
+
+	column pdca_countermeasure
+		dataType: string
+		lineageTag: 3b6e2d7c-d518-599e-88a0-501dcbec3a16
+		summarizeBy: none
+		sourceColumn: pdca_countermeasure
+
+	partition dim_loss_reason = m
+		mode: import
+		source =
+				let
+					Source = Csv.Document(File.Contents(DataFolderPath & "\dim_loss_reason.csv"), [Delimiter=",", Columns=5, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+					PromotedHeaders = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+					ChangedType = Table.TransformColumnTypes(PromotedHeaders, {{"reason_id", type text}, {"reason_name", type text}, {"loss_category", type text}, {"primary_station_id", type text}, {"pdca_countermeasure", type text}}, "en-US")
+				in
+					ChangedType
+

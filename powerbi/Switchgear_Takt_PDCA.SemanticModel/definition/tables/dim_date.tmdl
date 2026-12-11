@@ -1,0 +1,60 @@
+table dim_date
+	lineageTag: bdb6a809-2dd2-502e-9b03-ff207bb30f3a
+
+	column date_key
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 6346217b-c8af-5d1a-9a73-61d2c764712c
+		summarizeBy: none
+		sourceColumn: date_key
+
+	column week_num
+		dataType: int64
+		formatString: 0
+		lineageTag: b33b52de-5d1e-5742-8320-bfeba3290509
+		summarizeBy: none
+		sourceColumn: week_num
+
+	column week_label
+		dataType: string
+		lineageTag: 16ff6a8c-f206-58e9-97ae-fa7c1b956524
+		summarizeBy: none
+		sourceColumn: week_label
+		sortByColumn: week_num
+
+	column month_name
+		dataType: string
+		lineageTag: a8b63a2d-1a97-51ab-b0c9-4968a3b9812c
+		summarizeBy: none
+		sourceColumn: month_name
+
+	column day_name
+		dataType: string
+		lineageTag: f012070c-8af7-552e-96e4-25789f4e87b7
+		summarizeBy: none
+		sourceColumn: day_name
+
+	column pdca_phase
+		dataType: string
+		lineageTag: 622b3b9e-10fc-5d62-bd2f-25ee511dbdc1
+		summarizeBy: none
+		sourceColumn: pdca_phase
+		sortByColumn: phase_sort
+
+	column phase_sort
+		dataType: int64
+		formatString: 0
+		lineageTag: a48fa912-3d05-507b-b188-a73cf1f205c6
+		summarizeBy: none
+		sourceColumn: phase_sort
+
+	partition dim_date = m
+		mode: import
+		source =
+				let
+					Source = Csv.Document(File.Contents(DataFolderPath & "\dim_date.csv"), [Delimiter=",", Columns=7, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+					PromotedHeaders = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+					ChangedType = Table.TransformColumnTypes(PromotedHeaders, {{"date_key", type date}, {"week_num", Int64.Type}, {"week_label", type text}, {"month_name", type text}, {"day_name", type text}, {"pdca_phase", type text}, {"phase_sort", Int64.Type}}, "en-US")
+				in
+					ChangedType
+

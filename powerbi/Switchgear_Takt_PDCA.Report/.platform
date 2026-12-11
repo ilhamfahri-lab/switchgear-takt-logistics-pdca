@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "Switchgear_Takt_PDCA"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "85aad96d-2856-57a2-9371-9957abdd0462"
+  }
+}

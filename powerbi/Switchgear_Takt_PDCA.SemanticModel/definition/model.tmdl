@@ -1,0 +1,25 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation PBI_QueryOrder = ["DataFolderPath", "dim_date", "dim_station", "dim_shift", "dim_loss_reason", "fact_station_cycle", "fact_shift_oee", "fact_loss_events", "_Measures"]
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table dim_date
+ref table dim_station
+ref table dim_shift
+ref table dim_loss_reason
+ref table fact_station_cycle
+ref table fact_shift_oee
+ref table fact_loss_events
+ref table _Measures
+
+ref cultureInfo en-US
+

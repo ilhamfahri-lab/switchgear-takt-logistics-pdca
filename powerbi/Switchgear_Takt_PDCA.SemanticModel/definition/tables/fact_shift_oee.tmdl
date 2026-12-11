@@ -1,0 +1,98 @@
+table fact_shift_oee
+	lineageTag: 77b0a51e-06f4-58e3-91c6-95a2781ae806
+
+	column shift_oee_id
+		dataType: string
+		lineageTag: 110d2861-69e2-5bc0-ac84-f0409a16e3cb
+		summarizeBy: none
+		sourceColumn: shift_oee_id
+
+	column date_key
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: cfddafe7-c566-5187-8f9e-b56c3dde8ce6
+		summarizeBy: none
+		sourceColumn: date_key
+
+	column shift_id
+		dataType: string
+		lineageTag: e5cc5e7a-508f-552c-a8d5-b88c6092fe99
+		summarizeBy: none
+		sourceColumn: shift_id
+
+	column planned_time_min
+		dataType: double
+		lineageTag: 338e6019-40f2-5636-b4ec-8284ff9dcc0a
+		summarizeBy: sum
+		sourceColumn: planned_time_min
+
+	column downtime_min
+		dataType: double
+		lineageTag: d78c2f8c-e20d-5111-a4b4-8eb70cd2f817
+		summarizeBy: sum
+		sourceColumn: downtime_min
+
+	column run_time_min
+		dataType: double
+		lineageTag: 7c64cfc4-80d4-5d46-b322-ce0818d41283
+		summarizeBy: sum
+		sourceColumn: run_time_min
+
+	column ideal_cycle_time_min
+		dataType: double
+		lineageTag: a6cf7354-d5e4-5dee-8e74-645dd3721540
+		summarizeBy: average
+		sourceColumn: ideal_cycle_time_min
+
+	column target_units
+		dataType: int64
+		lineageTag: 5e064dab-8662-5711-8979-fb0a09548b55
+		summarizeBy: sum
+		sourceColumn: target_units
+
+	column total_units
+		dataType: int64
+		lineageTag: 49a0a30a-325a-54f0-b629-35dca560652e
+		summarizeBy: sum
+		sourceColumn: total_units
+
+	column good_units
+		dataType: int64
+		lineageTag: f448c53b-5197-597b-b0eb-f318648d25fd
+		summarizeBy: sum
+		sourceColumn: good_units
+
+	column defect_units
+		dataType: int64
+		lineageTag: 753a9504-c600-5e05-8cc4-8df1f84f262e
+		summarizeBy: sum
+		sourceColumn: defect_units
+
+	column bottleneck_station_id
+		dataType: string
+		lineageTag: e37e9d68-4ed5-5443-9f5d-8d390cd71cb0
+		summarizeBy: none
+		sourceColumn: bottleneck_station_id
+
+	column bottleneck_cycle_time_min
+		dataType: double
+		lineageTag: 917dbc31-be4f-5bb1-8493-a7a66e92c059
+		summarizeBy: average
+		sourceColumn: bottleneck_cycle_time_min
+
+	column line_balancing_eff_pct
+		dataType: double
+		lineageTag: 48ccdf6a-df6a-5757-b68f-b9e6f4d3c9bc
+		summarizeBy: average
+		sourceColumn: line_balancing_eff_pct
+
+	partition fact_shift_oee = m
+		mode: import
+		source =
+				let
+					Source = Csv.Document(File.Contents(DataFolderPath & "\fact_shift_oee.csv"), [Delimiter=",", Columns=14, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+					PromotedHeaders = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+					ChangedType = Table.TransformColumnTypes(PromotedHeaders, {{"shift_oee_id", type text}, {"date_key", type date}, {"shift_id", type text}, {"planned_time_min", type number}, {"downtime_min", type number}, {"run_time_min", type number}, {"ideal_cycle_time_min", type number}, {"target_units", Int64.Type}, {"total_units", Int64.Type}, {"good_units", Int64.Type}, {"defect_units", Int64.Type}, {"bottleneck_station_id", type text}, {"bottleneck_cycle_time_min", type number}, {"line_balancing_eff_pct", type number}}, "en-US")
+				in
+					ChangedType
+

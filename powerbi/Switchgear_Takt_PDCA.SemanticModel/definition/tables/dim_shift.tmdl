@@ -1,0 +1,39 @@
+table dim_shift
+	lineageTag: ab27016e-2a7b-5a29-b847-81c69c088f42
+
+	column shift_id
+		dataType: string
+		lineageTag: 7c2b8b5d-a309-5014-b8c2-3f21c29f327e
+		summarizeBy: none
+		sourceColumn: shift_id
+
+	column shift_name
+		dataType: string
+		lineageTag: 0260f2e5-8c99-5491-b5cb-c2ac4a0a9c26
+		summarizeBy: none
+		sourceColumn: shift_name
+
+	column planned_time_min
+		dataType: double
+		formatString: 0.00
+		lineageTag: c8139980-dc9f-5e8e-b28b-fd6ae57eaf68
+		summarizeBy: none
+		sourceColumn: planned_time_min
+
+	column target_demand_units
+		dataType: int64
+		formatString: 0
+		lineageTag: 8ed114bb-79fe-521e-9eb8-584e63745ae4
+		summarizeBy: none
+		sourceColumn: target_demand_units
+
+	partition dim_shift = m
+		mode: import
+		source =
+				let
+					Source = Csv.Document(File.Contents(DataFolderPath & "\dim_shift.csv"), [Delimiter=",", Columns=4, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+					PromotedHeaders = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+					ChangedType = Table.TransformColumnTypes(PromotedHeaders, {{"shift_id", type text}, {"shift_name", type text}, {"planned_time_min", type number}, {"target_demand_units", Int64.Type}}, "en-US")
+				in
+					ChangedType
+

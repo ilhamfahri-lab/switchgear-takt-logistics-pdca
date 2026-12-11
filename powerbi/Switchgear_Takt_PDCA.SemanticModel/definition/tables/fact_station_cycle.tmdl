@@ -1,0 +1,80 @@
+table fact_station_cycle
+	lineageTag: 7f0956d5-89c7-5ee1-83f5-66f5148eaf5b
+
+	column cycle_record_id
+		dataType: string
+		lineageTag: 6fd844f3-7b22-5381-a3f5-4755eec297f6
+		summarizeBy: none
+		sourceColumn: cycle_record_id
+
+	column date_key
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 16e4fb3d-2dcc-513a-9f12-79170e3b3b49
+		summarizeBy: none
+		sourceColumn: date_key
+
+	column shift_id
+		dataType: string
+		lineageTag: 373798d8-8bd3-58d2-8ead-97970ee2ce92
+		summarizeBy: none
+		sourceColumn: shift_id
+
+	column station_id
+		dataType: string
+		lineageTag: 4c44178e-baca-525e-bce7-c84e2e1ddd65
+		summarizeBy: none
+		sourceColumn: station_id
+
+	column panels_processed
+		dataType: int64
+		lineageTag: 6b4e7c1c-2849-5e2e-befe-19ac731a05a1
+		summarizeBy: sum
+		sourceColumn: panels_processed
+
+	column va_work_min_per_panel
+		dataType: double
+		lineageTag: fd89080c-9010-5393-9609-6017efb18352
+		summarizeBy: average
+		sourceColumn: va_work_min_per_panel
+
+	column logistics_wait_min_per_panel
+		dataType: double
+		lineageTag: 1905cc15-8b4b-5ff9-b051-3ca4d089941f
+		summarizeBy: average
+		sourceColumn: logistics_wait_min_per_panel
+
+	column rework_downtime_min_per_panel
+		dataType: double
+		lineageTag: bfc62dd0-84b7-5a6f-ab5e-ae0c557f633a
+		summarizeBy: average
+		sourceColumn: rework_downtime_min_per_panel
+
+	column total_cycle_time_min
+		dataType: double
+		lineageTag: 458ca4f4-f3a5-569a-b414-4d6a08cf40fe
+		summarizeBy: average
+		sourceColumn: total_cycle_time_min
+
+	column takt_time_min
+		dataType: double
+		lineageTag: 7d1f63d0-b3af-5f38-9710-2b3d7b86b64d
+		summarizeBy: average
+		sourceColumn: takt_time_min
+
+	column takt_gap_min
+		dataType: double
+		lineageTag: 49011513-2452-5d1e-873e-d0b824686a6c
+		summarizeBy: average
+		sourceColumn: takt_gap_min
+
+	partition fact_station_cycle = m
+		mode: import
+		source =
+				let
+					Source = Csv.Document(File.Contents(DataFolderPath & "\fact_station_cycle.csv"), [Delimiter=",", Columns=11, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+					PromotedHeaders = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+					ChangedType = Table.TransformColumnTypes(PromotedHeaders, {{"cycle_record_id", type text}, {"date_key", type date}, {"shift_id", type text}, {"station_id", type text}, {"panels_processed", Int64.Type}, {"va_work_min_per_panel", type number}, {"logistics_wait_min_per_panel", type number}, {"rework_downtime_min_per_panel", type number}, {"total_cycle_time_min", type number}, {"takt_time_min", type number}, {"takt_gap_min", type number}}, "en-US")
+				in
+					ChangedType
+

@@ -44,8 +44,8 @@ Build a reproducible, end-to-end manufacturing analytics portfolio demonstrating
 | Phase 0 — Folder & Governance Setup | ✅ | Directory tree, starter docs & GitHub repo live |
 | Phase 1 — Data Generator, SQL Schema & KPI Verification (`pytest`) | ✅ | 7 Star Schema CSVs generated; 9/9 automated KPI & integrity tests passing |
 | Phase 2 — Diagrams (`.drawio`) & DAX Blueprint | ✅ | Process/Kitting VSM, Digital Infra `.drawio`, DAX blueprint & neutral JSON theme ready |
-| Phase 3 — Power BI Dashboard Build (2 Pages) | 🔄 | Next step: Assemble `Switchgear_Takt_PDCA.pbix` natively in Power BI Desktop & export PNGs |
-| Phase 4 — README Packaging & GitHub Release `v1.0.0` | ⬜ | Target before applying |
+| Phase 3 — Power BI Dashboard Build (2 Pages) | ✅ | Official `.pbip` (TMDL + PBIR v2.0.0) built & verified in Power BI Desktop; both `.drawio` diagrams exported to 2x PNG in `assets/` |
+| Phase 4 — README Packaging & GitHub Release `v1.0.0` | 🔄 | Refresh `.pbip` locally → save `.pbix` & dashboard screenshots → tag `v1.0.0` |
 | Phase 5 — Executive PDCA A3 Slide Deck (Bonus / Interview Prep) | ⬜ | 6–7 slides PDF |
 
 ## 8. OUT OF SCOPE (MVP v1.0.0)
