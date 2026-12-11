@@ -1,0 +1,3 @@
+shift_id,shift_name,planned_time_min,target_demand_units
+S1,Shift 1 (Morning),450.00,15
+S2,Shift 2 (Afternoon),450.00,15

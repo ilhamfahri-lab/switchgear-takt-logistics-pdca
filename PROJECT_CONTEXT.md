@@ -41,9 +41,9 @@ Build a reproducible, end-to-end manufacturing analytics portfolio demonstrating
 ## 7. Phase Status
 | Phase | Status | Notes |
 |---|---|---|
-| Phase 0 — Folder & Governance Setup | ✅ | Directory tree & starter docs created |
-| Phase 1 — Data Generator, SQL Schema & KPI Verification (`pytest`) | ⬜ | Next step |
-| Phase 2 — Diagrams (`.drawio`) & DAX Blueprint | ⬜ | Process/Kitting Flow + Digital Infra Architecture |
+| Phase 0 — Folder & Governance Setup | ✅ | Directory tree, starter docs & GitHub repo live |
+| Phase 1 — Data Generator, SQL Schema & KPI Verification (`pytest`) | ✅ | 7 Star Schema CSVs generated; 9/9 automated KPI & integrity tests passing |
+| Phase 2 — Diagrams (`.drawio`) & DAX Blueprint | ⬜ | Next step: Process/Kitting Flow + Digital Infra Architecture + `dax_measures.md` |
 | Phase 3 — Power BI Dashboard Build (2 Pages) | ⬜ | Built natively in Power BI Desktop |
 | Phase 4 — README Packaging & GitHub Release `v1.0.0` | ⬜ | Target before applying |
 | Phase 5 — Executive PDCA A3 Slide Deck (Bonus / Interview Prep) | ⬜ | 6–7 slides PDF |

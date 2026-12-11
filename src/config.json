@@ -1,0 +1,139 @@
+{
+  "simulation": {
+    "seed": 42,
+    "start_date": "2026-08-03",
+    "num_weeks": 8,
+    "pre_pdca_weeks": 4,
+    "workdays_per_week": 5,
+    "shifts_per_day": 2
+  },
+  "line_parameters": {
+    "planned_time_min_per_shift": 450.0,
+    "target_demand_units_per_shift": 15,
+    "takt_time_min": 30.0,
+    "ideal_cycle_time_min": 24.0
+  },
+  "shifts": [
+    {
+      "shift_id": "S1",
+      "shift_name": "Shift 1 (Morning)",
+      "planned_time_min": 450.0,
+      "target_demand_units": 15,
+      "shift_variability_factor": 1.0
+    },
+    {
+      "shift_id": "S2",
+      "shift_name": "Shift 2 (Afternoon)",
+      "planned_time_min": 450.0,
+      "target_demand_units": 15,
+      "shift_variability_factor": 1.03
+    }
+  ],
+  "stations": [
+    {
+      "station_id": "ST-01",
+      "station_name": "Enclosure & Busbar Prep",
+      "station_order": 1,
+      "process_area": "Mechanical",
+      "operators_assigned": 2,
+      "pre_pdca_min": { "va_work": 22.0, "logistics_wait": 2.0, "rework_downtime": 1.0 },
+      "post_pdca_min": { "va_work": 21.5, "logistics_wait": 1.2, "rework_downtime": 0.8 }
+    },
+    {
+      "station_id": "ST-02",
+      "station_name": "Mechanical & Component Mounting",
+      "station_order": 2,
+      "process_area": "Mechanical",
+      "operators_assigned": 2,
+      "pre_pdca_min": { "va_work": 18.0, "logistics_wait": 2.0, "rework_downtime": 1.0 },
+      "post_pdca_min": { "va_work": 22.0, "logistics_wait": 1.6, "rework_downtime": 0.9 }
+    },
+    {
+      "station_id": "ST-03",
+      "station_name": "Power & Control Wiring",
+      "station_order": 3,
+      "process_area": "Electrical",
+      "operators_assigned": 3,
+      "pre_pdca_min": { "va_work": 24.0, "logistics_wait": 7.5, "rework_downtime": 4.5 },
+      "post_pdca_min": { "va_work": 21.5, "logistics_wait": 2.8, "rework_downtime": 2.2 }
+    },
+    {
+      "station_id": "ST-04",
+      "station_name": "FAT & Quality Inspection",
+      "station_order": 4,
+      "process_area": "Quality",
+      "operators_assigned": 2,
+      "pre_pdca_min": { "va_work": 21.0, "logistics_wait": 1.5, "rework_downtime": 2.5 },
+      "post_pdca_min": { "va_work": 20.6, "logistics_wait": 1.0, "rework_downtime": 1.4 }
+    },
+    {
+      "station_id": "ST-05",
+      "station_name": "Final Labeling & Packing",
+      "station_order": 5,
+      "process_area": "Logistics",
+      "operators_assigned": 1,
+      "pre_pdca_min": { "va_work": 19.0, "logistics_wait": 2.5, "rework_downtime": 0.5 },
+      "post_pdca_min": { "va_work": 18.7, "logistics_wait": 1.3, "rework_downtime": 0.5 }
+    }
+  ],
+  "loss_reasons": [
+    {
+      "reason_id": "LOG-01",
+      "reason_name": "Material Kitting Delay (Warehouse to Wiring)",
+      "loss_category": "Intralogistics",
+      "primary_station_id": "ST-03",
+      "pdca_countermeasure": "Pre-assembled kitting cart & timed milk-run delivery",
+      "pre_shift_mean_min": 31.0,
+      "post_shift_mean_min": 10.5
+    },
+    {
+      "reason_id": "QLT-01",
+      "reason_name": "Control Wiring Rework & Ferrule Error",
+      "loss_category": "Quality & Rework",
+      "primary_station_id": "ST-03",
+      "pdca_countermeasure": "Color-coded wiring checklist & poka-yoke terminal fixture",
+      "pre_shift_mean_min": 19.5,
+      "post_shift_mean_min": 8.0
+    },
+    {
+      "reason_id": "LOG-02",
+      "reason_name": "Point-of-Use Bin Shortage (Fasteners & Terminals)",
+      "loss_category": "Intralogistics",
+      "primary_station_id": "ST-02",
+      "pdca_countermeasure": "Two-bin Kanban replenishment at mechanical & wiring stations",
+      "pre_shift_mean_min": 15.0,
+      "post_shift_mean_min": 6.0
+    },
+    {
+      "reason_id": "EQP-01",
+      "reason_name": "FAT Test Jig Setup & Calibration Delay",
+      "loss_category": "Equipment & Setup",
+      "primary_station_id": "ST-04",
+      "pdca_countermeasure": "Quick-change test harness & pre-shift calibration verification",
+      "pre_shift_mean_min": 11.0,
+      "post_shift_mean_min": 5.5
+    },
+    {
+      "reason_id": "LOG-03",
+      "reason_name": "Packing Material & Pallet Staging Wait",
+      "loss_category": "Intralogistics",
+      "primary_station_id": "ST-05",
+      "pdca_countermeasure": "Dedicated buffer lane for pallets & pre-printed shipping labels",
+      "pre_shift_mean_min": 8.0,
+      "post_shift_mean_min": 4.0
+    },
+    {
+      "reason_id": "EQP-02",
+      "reason_name": "Torque Tool & Label Printer Minor Stoppage",
+      "loss_category": "Equipment & Setup",
+      "primary_station_id": "ST-01",
+      "pdca_countermeasure": "Daily 5-min autonomous preventive check at shift handover",
+      "pre_shift_mean_min": 5.5,
+      "post_shift_mean_min": 3.0
+    }
+  ],
+  "quality_parameters": {
+    "pre_pdca_defect_rate": 0.095,
+    "post_pdca_defect_rate": 0.035
+  }
+}

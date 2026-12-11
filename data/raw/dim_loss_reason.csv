@@ -1,0 +1,7 @@
+reason_id,reason_name,loss_category,primary_station_id,pdca_countermeasure
+LOG-01,Material Kitting Delay (Warehouse to Wiring),Intralogistics,ST-03,Pre-assembled kitting cart & timed milk-run delivery
+QLT-01,Control Wiring Rework & Ferrule Error,Quality & Rework,ST-03,Color-coded wiring checklist & poka-yoke terminal fixture
+LOG-02,Point-of-Use Bin Shortage (Fasteners & Terminals),Intralogistics,ST-02,Two-bin Kanban replenishment at mechanical & wiring stations
+EQP-01,FAT Test Jig Setup & Calibration Delay,Equipment & Setup,ST-04,Quick-change test harness & pre-shift calibration verification
+LOG-03,Packing Material & Pallet Staging Wait,Intralogistics,ST-05,Dedicated buffer lane for pallets & pre-printed shipping labels
+EQP-02,Torque Tool & Label Printer Minor Stoppage,Equipment & Setup,ST-01,Daily 5-min autonomous preventive check at shift handover

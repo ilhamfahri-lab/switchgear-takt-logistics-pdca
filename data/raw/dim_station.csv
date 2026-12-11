@@ -1,0 +1,6 @@
+station_id,station_name,station_order,process_area,takt_time_min,operators_assigned
+ST-01,Enclosure & Busbar Prep,1,Mechanical,30.00,2
+ST-02,Mechanical & Component Mounting,2,Mechanical,30.00,2
+ST-03,Power & Control Wiring,3,Electrical,30.00,3
+ST-04,FAT & Quality Inspection,4,Quality,30.00,2
+ST-05,Final Labeling & Packing,5,Logistics,30.00,1
