@@ -1,0 +1,9 @@
+# DECISION_LOG.md — Engineering & Design Decisions
+
+| ID | Date | Decision | Rationale | Trade-Off / Assumption |
+|---|---|---|---|---|
+| `DEC-01` | 2026-12-11 | Use a vendor-neutral **5-station LV Switchgear Panel Assembly Line** as the simulated case study | Directly aligns with electrical/automation engineering domain knowledge and discrete panel manufacturing without using any company trademarks or logos | Simulated dataset (`seed=42`); explicitly disclosed as a simulated case study |
+| `DEC-02` | 2026-12-11 | Keep Power BI dashboard strictly to **2 focused executive pages** (Page 1: Takt Time & Yamazumi Line Balancing; Page 2: Intralogistics Pareto & PDCA Impact) | Prioritizes clarity, readability, and interview storytelling over cluttered multi-page visuals | Detailed reliability metrics (MTBF/MTTR) kept concise so Takt Time, Logistics, and PDCA stay front and center |
+| `DEC-03` | 2026-12-11 | Separate time components at each station into **Value-Added (VA) Work**, **Logistics/Material Waiting**, and **Rework/Downtime** | Enables true Yamazumi chart visualization and directly connects manufacturing cycle time to intralogistics improvement | Modeled per unit/shift batch for clean Star Schema aggregation |
+| `DEC-04` | 2026-12-11 | Verify all KPI formulas in Python + `pytest` before creating DAX in Power BI | Eliminates formula discrepancies and builds an auditable source of truth for technical interviews | Requires keeping Python KPI formulas and DAX definitions synchronized |
+| `DEC-05` | 2026-12-11 | Build `.pbix` natively in Power BI Desktop instead of scripting binary PBIX internals | Prevents file corruption and guarantees hands-on mastery of Star Schema relationships, visuals, and DAX | Adds ~1–2 hours of manual assembly in Power BI Desktop (acceptable & beneficial) |

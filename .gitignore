@@ -1,0 +1,21 @@
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Environment & Secrets
+.env
+*.log
+
+# Office / Power BI / Diagram Temp Files
+~$*.xlsx
+~$*.pptx
+~$*.docx
+*.pbix.tmp
+*.bkp
+
+# OS
+.DS_Store
+Thumbs.db
