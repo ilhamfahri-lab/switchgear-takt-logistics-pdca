@@ -94,14 +94,17 @@ COUNTROWS(fact_shift_oee)
 ```dax
 Shift Takt Adherence % =
 VAR AdherentShifts =
-    COUNTROWS(
-        FILTER(
-            fact_shift_oee,
-            fact_shift_oee[bottleneck_cycle_time_min] <= 30.0
-        )
+    COALESCE(
+        COUNTROWS(
+            FILTER(
+                fact_shift_oee,
+                fact_shift_oee[bottleneck_cycle_time_min] <= 30.0
+            )
+        ),
+        0
     )
 RETURN
-    DIVIDE(AdherentShifts, [Total Shifts])
+    DIVIDE(AdherentShifts, [Total Shifts], 0)
 ```
 
 ```dax

@@ -14,6 +14,8 @@ table fact_shift_oee
 		summarizeBy: none
 		sourceColumn: date_key
 
+		annotation UnderlyingDateTimeDataType = Date
+
 	column shift_id
 		dataType: string
 		lineageTag: e5cc5e7a-508f-552c-a8d5-b88c6092fe99

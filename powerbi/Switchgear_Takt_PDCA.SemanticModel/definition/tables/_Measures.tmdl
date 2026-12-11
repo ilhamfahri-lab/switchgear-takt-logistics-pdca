@@ -47,9 +47,9 @@ table _Measures
 		lineageTag: e652be61-1c0a-526e-9309-b5689095e997
 
 	measure 'Shift Takt Adherence %' =
-			VAR AdherentShifts = COUNTROWS(FILTER(fact_shift_oee, fact_shift_oee[bottleneck_cycle_time_min] <= 30.0))
+			VAR AdherentShifts = COALESCE(COUNTROWS(FILTER(fact_shift_oee, fact_shift_oee[bottleneck_cycle_time_min] <= 30.0)), 0)
 			RETURN
-				DIVIDE(AdherentShifts, [Total Shifts])
+				DIVIDE(AdherentShifts, [Total Shifts], 0)
 		formatString: 0.00%;-0.00%;0.00%
 		lineageTag: 0d108af3-7864-5445-a800-88a380eba192
 

@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.11.0/schema.json",
   "name": "p1_station_table",
   "position": {
-    "x": 748,
+    "x": 688,
     "y": 248,
     "z": 402,
     "height": 456,
-    "width": 516,
+    "width": 576,
     "tabOrder": 402
   },
   "visual": {
@@ -193,14 +193,14 @@
             "rowPadding": {
               "expr": {
                 "Literal": {
-                  "Value": "10D"
+                  "Value": "8D"
                 }
               }
             },
             "textSize": {
               "expr": {
                 "Literal": {
-                  "Value": "9.5D"
+                  "Value": "8.5D"
                 }
               }
             }
@@ -242,7 +242,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "9D"
+                  "Value": "8.5D"
                 }
               }
             }
@@ -299,7 +299,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "9.5D"
+                  "Value": "8.5D"
                 }
               }
             }

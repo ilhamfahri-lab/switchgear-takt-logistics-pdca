@@ -45,8 +45,8 @@ Build a reproducible, end-to-end manufacturing analytics portfolio demonstrating
 | Phase 1 — Data Generator, SQL Schema & KPI Verification (`pytest`) | ✅ | 7 Star Schema CSVs generated; 9/9 automated KPI & integrity tests passing |
 | Phase 2 — Diagrams (`.drawio`) & DAX Blueprint | ✅ | Process/Kitting VSM, Digital Infra `.drawio`, DAX blueprint & neutral JSON theme ready |
 | Phase 3 — Power BI Dashboard Build (2 Pages) | ✅ | Official `.pbip` (TMDL + PBIR v2.0.0) built & verified in Power BI Desktop; both `.drawio` diagrams exported to 2x PNG in `assets/` |
-| Phase 4 — README Packaging & GitHub Release `v1.0.0` | 🔄 | Refresh `.pbip` locally → save `.pbix` & dashboard screenshots → tag `v1.0.0` |
-| Phase 5 — Executive PDCA A3 Slide Deck (Bonus / Interview Prep) | ⬜ | 6–7 slides PDF |
+| Phase 4 — README Packaging & GitHub Release `v1.0.0` | ✅ | Live Power BI screenshots embedded in `README.md`, clean gallery in `assets/`, tag `v1.0.0` released |
+| Phase 5 — Executive PDCA A3 Slide Deck (Bonus / Interview Prep) | ✅ | 6-slide executive landscape deck generated at `presentation/PDCA_Improvement_Deck.pdf` |
 
 ## 8. OUT OF SCOPE (MVP v1.0.0)
 - Live PLC/SCADA runtime simulation (handled in separate projects)

@@ -14,6 +14,8 @@ table fact_station_cycle
 		summarizeBy: none
 		sourceColumn: date_key
 
+		annotation UnderlyingDateTimeDataType = Date
+
 	column shift_id
 		dataType: string
 		lineageTag: 373798d8-8bd3-58d2-8ead-97970ee2ce92

@@ -14,6 +14,8 @@ table fact_loss_events
 		summarizeBy: none
 		sourceColumn: date_key
 
+		annotation UnderlyingDateTimeDataType = Date
+
 	column shift_id
 		dataType: string
 		lineageTag: 207ad28f-a4ef-51df-a56d-dc1e2e92c28d

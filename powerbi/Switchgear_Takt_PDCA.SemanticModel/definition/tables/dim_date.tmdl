@@ -8,6 +8,8 @@ table dim_date
 		summarizeBy: none
 		sourceColumn: date_key
 
+		annotation UnderlyingDateTimeDataType = Date
+
 	column week_num
 		dataType: int64
 		formatString: 0

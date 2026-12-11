@@ -3,9 +3,9 @@
   "name": "p2_pdca_table",
   "position": {
     "x": 16,
-    "y": 506,
+    "y": 472,
     "z": 403,
-    "height": 198,
+    "height": 232,
     "width": 1248,
     "tabOrder": 403
   },
@@ -193,14 +193,14 @@
             "rowPadding": {
               "expr": {
                 "Literal": {
-                  "Value": "5D"
+                  "Value": "2D"
                 }
               }
             },
             "textSize": {
               "expr": {
                 "Literal": {
-                  "Value": "9D"
+                  "Value": "8D"
                 }
               }
             }
@@ -242,7 +242,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "9D"
+                  "Value": "8.5D"
                 }
               }
             }
@@ -299,7 +299,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "9D"
+                  "Value": "8D"
                 }
               }
             }
