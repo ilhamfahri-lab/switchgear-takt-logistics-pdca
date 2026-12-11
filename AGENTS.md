@@ -12,7 +12,7 @@
 
 ## 1. Locked Stack & Environment
 - **Environment:** Windows native (16 GB RAM, 2 GB VRAM), zero-cost tools (no paid cloud services or heavy Docker containers).
-- **Locked Stack:** `Python 3 (.venv: pandas, numpy, pytest)` · `SQL (Star Schema DDL)` · `Power BI Desktop (DAX)` · `draw.io / Microsoft Visio` · `Microsoft PowerPoint` · `Git / GitHub`.
+- **Locked Stack:** `Python 3 stdlib (.venv: pytest)` · `SQL (Star Schema DDL)` · `Power BI Desktop (DAX)` · `draw.io / Microsoft Visio` · `Microsoft PowerPoint` · `Git / GitHub`.
 - **No Unapproved Stack Additions:** Do not introduce external BI tools, cloud services, or extra libraries without recording the rationale in `DECISION_LOG.md`.
 
 ## 2. Engineering & Code Standards

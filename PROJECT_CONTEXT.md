@@ -24,7 +24,7 @@ Build a reproducible, end-to-end manufacturing analytics portfolio demonstrating
   1. `ST-01` Enclosure & Busbar Prep
   2. `ST-02` Mechanical & Component Mounting
   3. `ST-03` Power & Control Wiring *(Baseline Bottleneck)*
-  4. `ST-04` Functional Testing & Quality Inspection (FAT)
+  4. `ST-04` FAT & Quality Inspection
   5. `ST-05` Final Labeling & Packing
 - **Simulation Horizon:** 8 working weeks — Weeks 1–4 (`Pre-PDCA Baseline`) vs Weeks 5–8 (`Post-PDCA Improved`).
 - **PDCA Countermeasures Modeled:**
@@ -33,7 +33,7 @@ Build a reproducible, end-to-end manufacturing analytics portfolio demonstrating
   3. **Standardized Wiring Checklist:** Reduce minor wiring rework loops.
 
 ## 5. Locked Stack
-`Windows native · Python (.venv: pandas, numpy, pytest) · SQL (Star Schema DDL) · Power BI Desktop (DAX) · draw.io / Visio · PowerPoint · Git / GitHub`
+`Windows native · Python 3 stdlib (.venv: pytest) · SQL (Star Schema DDL) · Power BI Desktop (DAX) · draw.io / Visio · PowerPoint · Git / GitHub`
 
 ## 6. Reference Frameworks (Aligned With / Inspired By)
 `Lean Manufacturing (Takt Time, Yamazumi, Line Balancing) · PDCA (Plan-Do-Check-Act) · Pareto 80/20 · OEE (Availability × Performance × Quality) · ISA-95 (Shopfloor-to-BI Data Flow)`
@@ -43,8 +43,8 @@ Build a reproducible, end-to-end manufacturing analytics portfolio demonstrating
 |---|---|---|
 | Phase 0 — Folder & Governance Setup | ✅ | Directory tree, starter docs & GitHub repo live |
 | Phase 1 — Data Generator, SQL Schema & KPI Verification (`pytest`) | ✅ | 7 Star Schema CSVs generated; 9/9 automated KPI & integrity tests passing |
-| Phase 2 — Diagrams (`.drawio`) & DAX Blueprint | ⬜ | Next step: Process/Kitting Flow + Digital Infra Architecture + `dax_measures.md` |
-| Phase 3 — Power BI Dashboard Build (2 Pages) | ⬜ | Built natively in Power BI Desktop |
+| Phase 2 — Diagrams (`.drawio`) & DAX Blueprint | ✅ | Process/Kitting VSM, Digital Infra `.drawio`, DAX blueprint & neutral JSON theme ready |
+| Phase 3 — Power BI Dashboard Build (2 Pages) | 🔄 | Next step: Assemble `Switchgear_Takt_PDCA.pbix` natively in Power BI Desktop & export PNGs |
 | Phase 4 — README Packaging & GitHub Release `v1.0.0` | ⬜ | Target before applying |
 | Phase 5 — Executive PDCA A3 Slide Deck (Bonus / Interview Prep) | ⬜ | 6–7 slides PDF |
 

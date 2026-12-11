@@ -1,6 +1,6 @@
 # LV Switchgear Assembly Line — Takt Time, Intralogistics & PDCA Operational Analytics
 
-> **Project Status:** Phase 1 Complete (Verified Star Schema Data & KPI Engine)  
+> **Project Status:** Phase 2 Complete (Star Schema Data, Verified KPI Engine, DAX Blueprint & Engineering Diagrams Ready)  
 > **Transparency Note:** This repository presents an **independent simulated manufacturing engineering case study** (`seed=42`) inspired by Lean Manufacturing (Takt Time, Yamazumi, Line Balancing), PDCA continuous improvement, Pareto 80/20 root-cause analysis, and ISA-95 shopfloor-to-BI data integration. No proprietary company data or vendor branding is used.
 
 ## 1. Business Problem
@@ -63,10 +63,14 @@ switchgear-takt-logistics-pdca/
 │   └── kpi_calculator.py
 ├── tests/
 │   └── test_kpi_verification.py
-├── diagrams/                  # Phase 2: Process/Kitting Flow & Digital Infra (.drawio)
-├── powerbi/                   # Phase 2–3: DAX blueprint & 2-page Power BI (.pbix)
-├── presentation/              # Phase 5: Executive PDCA A3 slide deck (PDF)
-└── assets/                    # Dashboard & architecture screenshots
+├── diagrams/
+│   ├── 01_process_flow_vsm.drawio      # 5-station panel flow + intralogistics kitting map
+│   └── 02_digital_infra_arch.drawio    # Shopfloor-to-Power BI digital infrastructure architecture
+├── powerbi/
+│   ├── dax_measures.md                 # Audited DAX formulas & 2-page Power BI build blueprint
+│   └── industrial_neutral_theme.json   # Vendor-neutral Industrial Slate & Teal theme
+├── presentation/                       # Phase 5: Executive PDCA A3 slide deck (PDF)
+└── assets/                             # Phase 3–4: Exported diagram & dashboard screenshots
 ```
 
 ---

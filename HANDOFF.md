@@ -1,17 +1,18 @@
 # HANDOFF.md — Session Checkpoint
 
 **Last updated:** 2026-12-11  
-**Active Phase:** Phase 1 Complete → Ready for Phase 2
+**Active Phase:** Phase 2 Complete → Ready for Phase 3 (Native Power BI Desktop Assembly)
 
-## Completed (Phase 1)
-- Added `src/config.json` (centralized line, shift, station, intralogistics, and quality simulation parameters; fixed `seed=42`).
-- Created `data/schema/star_schema.sql` (4 dimension tables + 3 fact tables with PK/FK constraints and analytical indexes).
-- Built `src/generate_panel_line_data.py` and generated all 7 Star Schema CSVs in `data/raw/` (`dim_date`: 40, `dim_station`: 5, `dim_shift`: 2, `dim_loss_reason`: 6, `fact_station_cycle`: 400, `fact_shift_oee`: 80, `fact_loss_events`: 600).
-- Built `src/kpi_calculator.py` and `tests/test_kpi_verification.py` (9 automated checks verifying referential integrity, downtime reconciliation, OEE bounds, Yamazumi Takt adherence, Pareto 80/20, and determinism).
-- Verified key PDCA results: Bottleneck CT `36.20 → 26.56 min` (Takt `30.00 min`), LBE `71.45% → 88.67%`, OEE `58.40% → 76.80%`, Downtime `-59.5%`.
+## Completed (Phase 2)
+- Aligned `AGENTS.md` and `PROJECT_CONTEXT.md` stack & station naming (`Python 3 stdlib (.venv: pytest)`, `ST-04 FAT & Quality Inspection`).
+- Created `powerbi/industrial_neutral_theme.json` (vendor-neutral *Industrial Slate & Teal* theme JSON for Power BI Desktop).
+- Created `powerbi/dax_measures.md` with complete Star Schema setup, audited DAX measures (`_Measures`), 2-page layout spec (*Yamazumi Takt* + *Logistics Pareto & PDCA Impact*), and Python-verified benchmark table (`Pre-PDCA` vs `Post-PDCA`).
+- Created and XML-validated two engineering diagrams:
+  - `diagrams/01_process_flow_vsm.drawio` (5-station panel assembly + intralogistics pre-kitting & Kanban flow).
+  - `diagrams/02_digital_infra_arch.drawio` (ISA-95 inspired Shopfloor → M365/SQL/Python Audit → Power BI → PDCA Governance).
 
-## Next Actions (Phase 2)
-1. Create `powerbi/dax_measures.md` (copy-paste DAX measures + step-by-step Star Schema & 2-page visual build guide for Power BI Desktop).
-2. Create `diagrams/01_process_flow_vsm.drawio` (5-station panel assembly + intralogistics pre-kitting flow).
-3. Create `diagrams/02_digital_infra_arch.drawio` (Shopfloor → SQL/SharePoint-OneDrive → Power BI operational reporting flow).
-4. Build `powerbi/Switchgear_Takt_PDCA.pbix` natively in Power BI Desktop and capture screenshots in `assets/`.
+## Next Actions (Phase 3 — Owner in Native GUI Tools)
+1. Open **Power BI Desktop**, import the 7 CSV files from `data/raw/`, connect the 9 single-direction (`1:*`) Star Schema relationships, apply `powerbi/industrial_neutral_theme.json`, and paste the DAX measures from `powerbi/dax_measures.md`.
+2. Assemble the 2 pages (`01 Takt & Line Balancing` and `02 Logistics Pareto & PDCA Impact`), verify cards against the Audit Checklist in `powerbi/dax_measures.md`, and save as `powerbi/Switchgear_Takt_PDCA.pbix`.
+3. Open both `.drawio` files in **draw.io Desktop / Visio** and export crisp PNGs into `assets/` alongside dashboard screenshots (`assets/page1_takt_yamazumi.png`, `assets/page2_pareto_pdca.png`, `assets/01_process_flow_vsm.png`, `assets/02_digital_infra_arch.png`).
+4. Embed screenshots into `README.md` and publish Release `v1.0.0` (Phase 4), then build the 6-slide PDCA A3 deck (Phase 5).
